@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation | Future of Social Impact</title>
+    <style>
+        /* Modern Neo-Aesthetic Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #070a13; /* Even Richer Dark Layer */
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-card: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #00f2fe;
+            --neon-pink: #ee0979;
+            --neon-purple: #7928ca;
+            --text-bright: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-bright);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Plasma Background Elements */
+        .bg-glow-1 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.12) 0%, rgba(0,0,0,0) 70%);
+            top: -10%;
+            left: -15%;
+            z-index: -1;
+        }
+        .bg-glow-2 {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(238, 9, 121, 0.1) 0%, rgba(0,0,0,0) 70%);
+            top: 35%;
+            right: -15%;
+            z-index: -1;
+        }
+        .bg-glow-3 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(121, 40, 202, 0.08) 0%, rgba(0,0,0,0) 70%);
+            bottom: 10%;
+            left: 20%;
+            z-index: -1;
+        }
+
+        /* Glass Blurred Top Navigation Header */
+        header {
+            background: rgba(7, 10, 19, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.3rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Dramatic Hero Space */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff 40%, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* High-End Interactive Action Button */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: var(--text-bright);
+            padding: 1.1rem 3.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 25px rgba(238, 9, 121, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 40px rgba(238, 9, 121, 0.7);
+        }
+
+        /* Core Structure Rules */
+        section {
+            padding: 7rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            background: linear-gradient(to right, var(--neon-blue), #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphic Profile Dashboard Box */
+        .about-box {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            padding: 4.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .about-text {
+            flex: 1.2;
+            min-width: 320px;
+        }
+
+        .about-text h2 {
+            font-size: 2.4rem;
+            margin-bottom: 1.8rem;
+            font-weight: 800;
+        }
+
+        .about-text p {
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Enhanced Cyber Bounded Image Frame */
+        .about-image {
+            flex: 1;
+            min-width: 320px;
+            position: relative;
+            padding: 10px;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-blue), transparent, var(--neon-pink));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Upgraded Live Metrics/Counters Row */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 3.5rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .metric-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .metric-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-blue), #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        /* Advanced Grid Boxes Setup (The Feature Upgrade) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3.5rem;
+        }
+
+        .creative-box {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        }
+
+        /* Cyberpunk Top Color Tags */
+        .creative-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+        }
+
+        /* Glowing interactive elements inside box grid */
+        .creative-box:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 242, 254, 0.12);
+        }
+
+        .box-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-dim);
+        }
+
+        .box-icon {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.3));
+        }
+
+        .creative-box h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .creative-box p {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            text-align: justify;
+            font-weight: 300;
+        }
+
+        /* Modernized Neon Capsule Pill Inside Box */
+        .impact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            color: var(--neon-blue);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* Glassmorphic Structural Action Section */
+        .action-card {
+            background: linear-gradient(135deg, rgba(238, 9, 121, 0.08), rgba(121, 40, 202, 0.08));
+            border: 1px solid rgba(238, 9, 121, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 36px;
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(238, 9, 121, 0.05);
+        }
+
+        .action-card h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .action-card p {
+            color: var(--text-dim);
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        /* Cybernetic Footer System */
+        footer {
+            background-color: #04060b;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            padding: 3.5rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .footer-tags {
+            color: var(--neon-pink);
+            font-weight: 600;
+            margin-top: 0.6rem;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+        }
+
+        /* Smooth Mobile Scaling Layouts */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 1.5rem; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.15rem; }
+            .about-box { padding: 2.5rem 1.8rem; }
+            .action-card h2 { font-size: 2.2rem; }
+            section { padding: 4.5rem 1.5rem; }
+        }
+    </style>
+    <!-- Premium Font Integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fluid Background Glow Fields -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="bg-glow-3"></div>
+
+    <!-- Header Navigation Interface -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">InAmigos</div>
+            <ul class="nav-links">
+                <li><a href="#about-us">Who We Are</a></li>
+                <li><a href="#initiatives">Our Projects</a></li>
+                <li><a href="#join-us">Get Involved</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cinematic Hero Area -->
+    <section class="hero">
+        <h1>Empowering Communities,<br>Transforming Lives</h1>
+        <p>Join InAmigos Foundation in creating sustainable change through targeted education, regional healthcare awareness, and community development initiatives.</p>
+        <a href="#join-us" class="btn">Take Action Today</a>
+    </section>
+
+    <!-- Glassmorphic Dashboard Info Layout -->
+    <section id="about-us">
+        <div class="about-box">
+            <div class="about-text">
+                <h2>Who We Are</h2>
+                <p><strong>InAmigos Foundation</strong> is a youth-driven non-governmental organization committed to bridging critical resources and operational gaps in our society. We believe that deep, sustainable change initializes when passionate individuals unite to support underserved ecosystems.</p>
+                <p>Through our digital campaigns, structured media advocacy, and ground-level execution models, we provide critical educational baselines and medical awareness networks to those who need them most. Backed by dedicated volunteers and content teams, we process empathy into measurable social growth.</p>
+                
+                <!-- Live Impact Tracker Dashboard Upgrade -->
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-number">500+</div>
+                        <div class="metric-label">Students Tracked</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">1200+</div>
+                        <div class="metric-label">Kits Distributed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=600" alt="InAmigos Community Operation Setup">
+            </div>
+        </div>
+    </section>
+
+    <!-- High-End Upgraded Project Grid Boxes Section -->
+    <section id="initiatives">
+        <h2 class="section-title">Active <span>Impact Hub</span></h2>
+        <div class="projects-grid">
+            
+            <!-- Upgraded Box Card 1 -->
+            <div class="creative-box">
+                <span class="box-badge">Education</span>
+                <div class="box-icon">🎓</div>
+                <h3>Project Shiksha</h3>
+                <p>Providing basic education elements, essential stationery kits, and consistent digital literacy mentorship to underprivileged children to secure their academic future tracks.</p>
+                <div class="impact-pill">⚡ Impact: 500+ Children Educated</div>
+            </div>
+
+            <!-- Upgraded Box Card 2 -->
+            <div class="creative-box">
+                <span class="box-badge">Healthcare</span>
+                <div class="box-icon">🩺</div>
+                <h3>Swasthya Awareness</h3>
+                <p>Organizing localized health check-up camps, distributing sanitary care items, and spreading crucial mental and physical wellness data points in rural zones.</p>
+                <div class="impact-pill">⚡ Impact: 1200+ Health Kits Allocated</div>
+            </div>
+
+            <!-- Upgraded Box Card 3 -->
+            <div class="creative-box">
+                <span class="box-badge">Ecology</span>
+                <div class="box-icon">🌱</div>
+                <h3>Green Earth Campaign</h3>
+                <p>Combating local environmental degradation through planned tree plantation drives, circular waste management workflows, and sustainability workshops.</p>
+                <div class="impact-pill">⚡ Impact: 2000+ Saplings Planted</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Glass Core Call To Action Area -->
+    <section id="join-us" style="padding-top: 1rem;">
+        <div class="action-card">
+            <h2>Become a Catalyst for Change</h2>
+            <p>Your time, professional skills, or resource support can completely alter the lifecycle trajectory of someone's future. Join our community family today.</p>
+            <a href="https://docs.google.com/forms" target="_blank" class="btn">Join Us As A Volunteer</a>
+        </div>
+    </section>
+
+    <!-- System Footer Info -->
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation. All Rights Reserved.</p>
+        <p class="footer-tags">#InAmigos // #SocialGood // #MakeADifference</p>
+    </footer>
+
+</body>
+</html>
